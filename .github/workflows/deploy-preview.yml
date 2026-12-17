@@ -19,6 +19,12 @@ jobs:
         run: |
           unzip -q hikayat-noor-preview-dist.zip -d site
           test -f site/index.html && test -f site/sw.js
+      - name: Attach the release APK for the install card
+        run: |
+          mkdir -p site/downloads
+          cp hikayat-noor.apk site/downloads/hikayat-noor.apk
+          printf '{"file":"hikayat-noor.apk","version":"0.3.0"}\n' > site/downloads/apk.json
+          test -s site/downloads/hikayat-noor.apk
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
