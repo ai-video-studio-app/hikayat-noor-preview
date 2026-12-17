@@ -15,12 +15,14 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack the reviewed 0.1.0 preview
+      - name: Unpack the reviewed preview
         run: |
           unzip -q hikayat-noor-preview-dist.zip -d site
           test -f site/index.html && test -f site/sw.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      - name: Wait until the artifact is visible to the deploy API
+        run: sleep 25
       - uses: actions/deploy-pages@v4
         id: deploy
