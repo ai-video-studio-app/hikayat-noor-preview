@@ -18,11 +18,11 @@ jobs:
       - name: Assemble site bundle and APK from in-repo parts
         run: |
           set -e
-          cat p-s.00 p-s.01 > site.zip
+          cat n044s0 n044s1 n044s2 n044s3 n044s4 n044s5 n044s6 n044s7 > site.zip
           mkdir -p site
           unzip -q site.zip -d site
           mkdir -p site/downloads
-          cat p-a.00 p-a.01 p-a.02 > site/downloads/hikayat-noor.apk
+          cat n044a0 n044a1 n044a2 n044a3 > site/downloads/hikayat-noor.apk
           test -f site/index.html && test -f site/sw.js && test -f site/downloads/apk.json
           ls -la site/downloads
       - uses: actions/upload-pages-artifact@v3
