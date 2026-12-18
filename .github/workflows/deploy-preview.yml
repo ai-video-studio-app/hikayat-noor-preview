@@ -1,4 +1,4 @@
-name: Deploy Phase 1 preview
+name: Deploy preview
 on: [workflow_dispatch]
 permissions:
   contents: read
@@ -14,21 +14,23 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Unpack the reviewed preview
+      - name: Fetch site bundle and APK from the v0.4.2 release
         run: |
-          unzip -q hikayat-noor-preview-dist.zip -d site
-          test -f site/index.html && test -f site/sw.js
-      - name: Attach the release APK for the install card
-        run: |
+          set -e
+          base="https://github.com/ai-video-studio-app/hikayat-noor-preview/releases/download/v0.4.2"
+          curl -fL -o site.zip.part00 "$base/site.zip.part00"
+          curl -fL -o site.zip.part01 "$base/site.zip.part01"
+          cat site.zip.part00 site.zip.part01 > site.zip
+          mkdir -p site
+          unzip -q site.zip -d site
           mkdir -p site/downloads
-          cp hikayat-noor.apk site/downloads/hikayat-noor.apk
-          test -s site/downloads/hikayat-noor.apk
-          test -f site/downloads/apk.json
+          curl -fL -o apk.part00 "$base/hikayat-noor.apk.part00"
+          curl -fL -o apk.part01 "$base/hikayat-noor.apk.part01"
+          cat apk.part00 apk.part01 > site/downloads/hikayat-noor.apk
+          test -f site/index.html && test -f site/sw.js && test -f site/downloads/apk.json
+          ls -la site/downloads
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
-      - name: Wait until the artifact is visible to the deploy API
-        run: sleep 25
       - uses: actions/deploy-pages@v4
         id: deploy
