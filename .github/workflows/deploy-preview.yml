@@ -23,8 +23,8 @@ jobs:
         run: |
           mkdir -p site/downloads
           cp hikayat-noor.apk site/downloads/hikayat-noor.apk
-          printf '{"file":"hikayat-noor.apk","version":"0.3.0"}\n' > site/downloads/apk.json
           test -s site/downloads/hikayat-noor.apk
+          test -f site/downloads/apk.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
