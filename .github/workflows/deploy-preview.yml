@@ -15,14 +15,14 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Assemble site bundle and APK from split parts
+      - name: Assemble site bundle and APK from in-repo parts
         run: |
           set -e
-          cat site-043.part00 site-043.part01 > site.zip
+          cat p-s.00 p-s.01 > site.zip
           mkdir -p site
           unzip -q site.zip -d site
           mkdir -p site/downloads
-          cat apk-043.part00 apk-043.part01 > site/downloads/hikayat-noor.apk
+          cat p-a.00 p-a.01 p-a.02 > site/downloads/hikayat-noor.apk
           test -f site/index.html && test -f site/sw.js && test -f site/downloads/apk.json
           ls -la site/downloads
       - uses: actions/upload-pages-artifact@v3
