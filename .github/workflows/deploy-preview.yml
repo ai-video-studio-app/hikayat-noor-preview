@@ -14,10 +14,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - name: Fetch site bundle and APK from the v0.4.2 release
+      - name: Fetch site bundle and APK from the v0.4.3 release
         run: |
           set -e
-          base="https://github.com/ai-video-studio-app/hikayat-noor-preview/releases/download/v0.4.2"
+          base="https://github.com/ai-video-studio-app/hikayat-noor-preview/releases/download/v0.4.3"
           curl -fL -o site.zip.part00 "$base/site.zip.part00"
           curl -fL -o site.zip.part01 "$base/site.zip.part01"
           cat site.zip.part00 site.zip.part01 > site.zip
