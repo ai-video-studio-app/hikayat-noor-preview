@@ -17,9 +17,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack site and apk
         run: |
-          cat n047s00 n047s01 n047s02 n047s03 n047s04 n047s05 n047s06 n047s07 n047s08 n047s09 n047s10 n047s11 n047s12 n047s13 n047s14 n047s15 n047s16 > site.zip
+          cat n048s00 n048s01 n048s02 n048s03 n048s04 n048s05 n048s06 n048s07 n048s08 n048s09 n048s10 n048s11 n048s12 n048s13 n048s14 n048s15 n048s16 > site.zip
           unzip -q site.zip -d site
-          cat n047a00 n047a01 n047a02 n047a03 n047a04 n047a05 n047a06 n047a07 n047a08 > site/downloads/hikayat-noor.apk
+          cat n048a00 n048a01 n048a02 n048a03 n048a04 n048a05 n048a06 n048a07 n048a08 > site/downloads/hikayat-noor.apk
           test -f site/index.html
           test -f site/sw.js
           test -f site/downloads/apk.json
