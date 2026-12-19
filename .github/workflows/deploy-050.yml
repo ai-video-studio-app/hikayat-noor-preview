@@ -1,0 +1,42 @@
+name: Deploy 0.4.9 scene art batch 3
+on: [workflow_dispatch]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack site and apk
+        run: |
+          cat n048s00 n048s01 n048s02 n048s03 n048s04 n048s05 n048s06 n048s07 n048s08 n048s09 n048s10 n048s11 n048s12 n048s13 n048s14 n048s15 n048s16 > site.zip
+          unzip -q site.zip -d site
+          unzip -qo n050p00 -d site
+          unzip -qo n051p00 -d site
+          unzip -qo n052p00 -d site
+          cp n053p00 patch.zip
+          unzip -qo patch.zip -d site
+          cat n053a00 n053a01 n053a02 n053a03 n053a04 n053a05 n053a06 n053a07 n053a08 n053a09 > site/downloads/hikayat-noor.apk
+          test -f site/index.html
+          test -f site/sw.js
+          test -f site/downloads/apk.json
+          grep -q 'index-v_YU1w7A.js' site/index.html
+          grep -q 'if(audio.test(req.url)) return;' site/sw.js
+          grep -q '0.4.9' site/downloads/apk.json
+          test -f site/assets/3d/nazafa-1.webp
+          test -f site/assets/3d/imata-adha-15.webp
+          test -f site/assets/3d/istidhan-1.webp
+          ls -l site/downloads/hikayat-noor.apk
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deploy
