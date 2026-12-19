@@ -1,0 +1,34 @@
+name: Deploy 0.4.6
+on: [workflow_dispatch]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack site and apk
+        run: |
+          cat n048s00 n048s01 n048s02 n048s03 n048s04 n048s05 n048s06 n048s07 n048s08 n048s09 n048s10 n048s11 n048s12 n048s13 n048s14 n048s15 n048s16 > site.zip
+          unzip -q site.zip -d site
+          cp n049p00 patch.zip
+          unzip -qo patch.zip -d site
+          cat n049a00 n049a01 n049a02 n049a03 n049a04 n049a05 n049a06 n049a07 n049a08 > site/downloads/hikayat-noor.apk
+          test -f site/index.html
+          test -f site/sw.js
+          test -f site/downloads/apk.json
+          grep -q 'index-BvpkIYau.js' site/index.html
+          ls -l site/downloads/hikayat-noor.apk
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deploy
