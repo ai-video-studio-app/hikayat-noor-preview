@@ -1,0 +1,52 @@
+name: Deploy 0.5.7 apk final
+on: [workflow_dispatch]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack site and apk
+        run: |
+          cat n048s00 n048s01 n048s02 n048s03 n048s04 n048s05 n048s06 n048s07 n048s08 n048s09 n048s10 n048s11 n048s12 n048s13 n048s14 n048s15 n048s16 > site.zip
+          unzip -q site.zip -d site
+          unzip -qo n050p00 -d site
+          unzip -qo n051p00 -d site
+          unzip -qo n052p00 -d site
+          unzip -qo n053p00 -d site
+          unzip -qo n054p00 -d site
+          unzip -qo n055p00 -d site
+          unzip -qo n056p00 -d site
+          unzip -qo n057p00 -d site
+          unzip -qo n058p00 -d site
+          unzip -qo n059p00 -d site
+          unzip -qo n060p00 -d site
+          unzip -qo n062w00 -d site
+          unzip -qo n063p00 -d site
+          cat n063a00 "n063a01 (3)" "n063c02 (2)" "n063d03 (2)" "n063d04 (2)" "n063d05 (2)" n063e06 n063e07 n063e08 > site/downloads/hikayat-noor.apk
+          test -f site/index.html
+          test -f site/sw.js
+          test -f site/downloads/apk.json
+          grep -q 'index-b3vcofjC.js' site/index.html
+          grep -q 'if(audio.test(req.url)) return;' site/sw.js
+          grep -q '0.5.7' site/downloads/apk.json
+          test -f site/assets/3d/sinuhe-1.webp
+          test -f site/assets/3d/sinuhe-15.webp
+          test -f site/assets/narration/sulafat/fellah-fasih-1.mp3
+          test -f site/assets/narration/sulafat/tut-15.mp3
+          echo "b7a3f3b4f5f06c4220c22ee559f15ac70abbc6e32654fcee83b5dac4af5f13eb  site/downloads/hikayat-noor.apk" | sha256sum -c -
+          ls -l site/downloads/hikayat-noor.apk
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deploy
